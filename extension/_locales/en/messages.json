@@ -1,0 +1,311 @@
+{
+  "extName": {
+    "message": "Save Page as HTML"
+  },
+  "extDescription": {
+    "message": "Save the page you are reading as a clean HTML file. Markdown export remains available as a secondary option."
+  },
+  "actionTitle": {
+    "message": "Save page as HTML"
+  },
+  "cmdSaveHtml": {
+    "message": "Save the current page as HTML"
+  },
+  "popupTitle": {
+    "message": "Save page"
+  },
+  "privateBadge": {
+    "message": "Local only"
+  },
+  "readingPage": {
+    "message": "Reading this page…"
+  },
+  "filenameLabel": {
+    "message": "File name"
+  },
+  "scopeLabel": {
+    "message": "What to save"
+  },
+  "pickInPage": {
+    "message": "Pick on page"
+  },
+  "scopeMain": {
+    "message": "Main content (recommended)"
+  },
+  "scopePage": {
+    "message": "Full page"
+  },
+  "scopeSelection": {
+    "message": "Current selection"
+  },
+  "scopePicked": {
+    "message": "Picked area"
+  },
+  "optMetadata": {
+    "message": "Source info"
+  },
+  "optClean": {
+    "message": "Remove promos"
+  },
+  "preparing": {
+    "message": "Preparing content…"
+  },
+  "pleaseWait": {
+    "message": "Please wait"
+  },
+  "saveHtml": {
+    "message": "Save as HTML"
+  },
+  "saveHtmlSub": {
+    "message": "Download a clean HTML file that opens anywhere"
+  },
+  "saveMarkdown": {
+    "message": "Save as Markdown"
+  },
+  "copyMarkdown": {
+    "message": "Copy Markdown"
+  },
+  "feedback": {
+    "message": "Feedback"
+  },
+  "moreTools": {
+    "message": "More tools · mdtohtml.app"
+  },
+  "shortcutMac": {
+    "message": "⌃⇧M to save HTML"
+  },
+  "shortcutOther": {
+    "message": "Alt+Shift+M to save HTML"
+  },
+  "localFile": {
+    "message": "Local file"
+  },
+  "errProtected": {
+    "message": "This browser page is protected and can't be exported. Try a regular web page."
+  },
+  "errFileAccess": {
+    "message": "Turn on \"Allow access to file URLs\" in the extension details, then try again."
+  },
+  "errCannotRead": {
+    "message": "Can't read this page. Refresh it and try again."
+  },
+  "statChars": {
+    "message": "$1 characters"
+  },
+  "statImages": {
+    "message": "Images $1/$2"
+  },
+  "statCode": {
+    "message": "Code $1"
+  },
+  "contentReady": {
+    "message": "Content ready"
+  },
+  "errNoContent": {
+    "message": "No main content found."
+  },
+  "imagesRemoved": {
+    "message": "$1 image(s) were only placeholders and have been removed."
+  },
+  "htmlReady": {
+    "message": "HTML file ready"
+  },
+  "cannotGenerate": {
+    "message": "Can't generate HTML"
+  },
+  "tryOtherScope": {
+    "message": "Try a different scope"
+  },
+  "extractFailed": {
+    "message": "Extraction failed. Choose another scope."
+  },
+  "mdFailed": {
+    "message": "Couldn't generate Markdown."
+  },
+  "saved": {
+    "message": "Saved $1"
+  },
+  "downloadFailed": {
+    "message": "Download failed. Please try again."
+  },
+  "mdCopied": {
+    "message": "Markdown copied"
+  },
+  "copyFailed": {
+    "message": "Copy failed. Please try again."
+  },
+  "generatingHtml": {
+    "message": "Generating HTML…"
+  },
+  "htmlFailed": {
+    "message": "Couldn't generate HTML."
+  },
+  "htmlFailedRetry": {
+    "message": "Couldn't generate HTML. Please try again."
+  },
+  "pickerFailed": {
+    "message": "Couldn't start area picking."
+  },
+  "feedbackOpenFailed": {
+    "message": "Couldn't open the feedback page. Please email support@mdtohtml.app."
+  },
+  "noTab": {
+    "message": "Can't find the current tab."
+  },
+  "untitled": {
+    "message": "Untitled page"
+  },
+  "protectedPage": {
+    "message": "Extensions can't read protected browser pages."
+  },
+  "cannotReadTab": {
+    "message": "Can't read the current tab."
+  },
+  "menuRoot": {
+    "message": "Save Page as HTML"
+  },
+  "menuMainHtml": {
+    "message": "Save main content as HTML"
+  },
+  "menuFullHtml": {
+    "message": "Save full page as HTML"
+  },
+  "menuSelectionHtml": {
+    "message": "Save selection as HTML"
+  },
+  "menuMainMd": {
+    "message": "Save main content as Markdown"
+  },
+  "menuCopyMd": {
+    "message": "Copy main content as Markdown"
+  },
+  "menuPick": {
+    "message": "Pick the content area"
+  },
+  "qSelection": {
+    "message": "Selection"
+  },
+  "qPicked": {
+    "message": "Picked area"
+  },
+  "qPage": {
+    "message": "Full page"
+  },
+  "qSite": {
+    "message": "Main content detected"
+  },
+  "qReadability": {
+    "message": "Readability content"
+  },
+  "qFallback": {
+    "message": "No main content found; using page content"
+  },
+  "qHeuristic": {
+    "message": "Heuristic content"
+  },
+  "metaSource": {
+    "message": "Source: $1"
+  },
+  "metaSavedAt": {
+    "message": "Saved: $1"
+  },
+  "metaAuthor": {
+    "message": "Author: $1"
+  },
+  "metaPublished": {
+    "message": "Published: $1"
+  },
+  "viewOriginal": {
+    "message": "View original"
+  },
+  "errEmptyScope": {
+    "message": "Nothing to save in the selected scope."
+  },
+  "errNoConvertible": {
+    "message": "No convertible content found. Try Full page or pick an area."
+  },
+  "pickerDone": {
+    "message": "Area selected. Open the extension again to preview."
+  },
+  "pickerCancelled": {
+    "message": "Selection cancelled"
+  },
+  "pickerHint": {
+    "message": "Hover to choose an area · Click to confirm · Esc to cancel"
+  },
+  "copyFailedPopup": {
+    "message": "Copy failed. Open the extension popup and try again."
+  },
+  "fbTitle": {
+    "message": "Feedback · Save Page as HTML"
+  },
+  "fbIntro": {
+    "message": "Tell us what went wrong or what you'd like us to add."
+  },
+  "fbCategory": {
+    "message": "Feedback type"
+  },
+  "fbCatExport": {
+    "message": "Export problem"
+  },
+  "fbCatImage": {
+    "message": "Image or layout problem"
+  },
+  "fbCatFeature": {
+    "message": "Feature request"
+  },
+  "fbCatOther": {
+    "message": "Other"
+  },
+  "fbEmail": {
+    "message": "Email"
+  },
+  "fbOptional": {
+    "message": "optional"
+  },
+  "fbEmailPh": {
+    "message": "So we can reply"
+  },
+  "fbMessage": {
+    "message": "What happened?"
+  },
+  "fbMessagePh": {
+    "message": "Describe what happened, what you expected, and whether it happens every time."
+  },
+  "fbMin": {
+    "message": "At least 5 characters"
+  },
+  "fbRelated": {
+    "message": "Related page"
+  },
+  "fbIncludePage": {
+    "message": "Include page info"
+  },
+  "fbCurrentPage": {
+    "message": "Current page"
+  },
+  "fbPrivacyTitle": {
+    "message": "Feedback goes to support@mdtohtml.app"
+  },
+  "fbPrivacyBody": {
+    "message": "Sending opens your default email app so you can review the message first. The extension never uploads feedback in the background."
+  },
+  "fbSend": {
+    "message": "Open email to send"
+  },
+  "fbCopy": {
+    "message": "Copy feedback"
+  },
+  "fbMinErr": {
+    "message": "Please describe the problem in at least 5 characters."
+  },
+  "fbOpened": {
+    "message": "Your email app is open. Check the recipient is $1, then send."
+  },
+  "fbCopied": {
+    "message": "Feedback copied. You can email it to $1."
+  },
+  "fbCopyFailed": {
+    "message": "Copy failed. Please email $1 directly."
+  }
+}

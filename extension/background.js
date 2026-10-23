@@ -1,4 +1,5 @@
 var api = globalThis.browser || globalThis.chrome;
+var t = function (key) { return api.i18n.getMessage(key) || key; };
 
 async function inject(tabId) {
   await api.scripting.executeScript({ target: { tabId: tabId }, files: ["vendor/readability.js", "content.js"] });
@@ -67,14 +68,14 @@ api.runtime.onInstalled.addListener(async function (details) {
     api.tabs.create({ url: siteUrl("/welcome/", "welcome") });
   }
   await api.contextMenus.removeAll();
-  api.contextMenus.create({ id: "mdhtml-root", title: "保存网页", contexts: ["page", "selection"] });
-  api.contextMenus.create({ id: "mdhtml-save-page-html", parentId: "mdhtml-root", title: "保存正文为 HTML", contexts: ["page", "selection"] });
-  api.contextMenus.create({ id: "mdhtml-save-full-html", parentId: "mdhtml-root", title: "保存完整网页为 HTML", contexts: ["page", "selection"] });
-  api.contextMenus.create({ id: "mdhtml-save-selection-html", parentId: "mdhtml-root", title: "保存选中内容为 HTML", contexts: ["selection"] });
+  api.contextMenus.create({ id: "mdhtml-root", title: t("menuRoot"), contexts: ["page", "selection"] });
+  api.contextMenus.create({ id: "mdhtml-save-page-html", parentId: "mdhtml-root", title: t("menuMainHtml"), contexts: ["page", "selection"] });
+  api.contextMenus.create({ id: "mdhtml-save-full-html", parentId: "mdhtml-root", title: t("menuFullHtml"), contexts: ["page", "selection"] });
+  api.contextMenus.create({ id: "mdhtml-save-selection-html", parentId: "mdhtml-root", title: t("menuSelectionHtml"), contexts: ["selection"] });
   api.contextMenus.create({ id: "mdhtml-separator", parentId: "mdhtml-root", type: "separator", contexts: ["page", "selection"] });
-  api.contextMenus.create({ id: "mdhtml-save-page-md", parentId: "mdhtml-root", title: "另存正文为 Markdown", contexts: ["page", "selection"] });
-  api.contextMenus.create({ id: "mdhtml-copy-page-md", parentId: "mdhtml-root", title: "复制正文为 Markdown", contexts: ["page", "selection"] });
-  api.contextMenus.create({ id: "mdhtml-pick", parentId: "mdhtml-root", title: "手动选择正文区域", contexts: ["page", "selection"] });
+  api.contextMenus.create({ id: "mdhtml-save-page-md", parentId: "mdhtml-root", title: t("menuMainMd"), contexts: ["page", "selection"] });
+  api.contextMenus.create({ id: "mdhtml-copy-page-md", parentId: "mdhtml-root", title: t("menuCopyMd"), contexts: ["page", "selection"] });
+  api.contextMenus.create({ id: "mdhtml-pick", parentId: "mdhtml-root", title: t("menuPick"), contexts: ["page", "selection"] });
 });
 
 api.contextMenus.onClicked.addListener(async function (info, tab) {

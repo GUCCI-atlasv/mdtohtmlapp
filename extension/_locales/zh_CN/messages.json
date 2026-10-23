@@ -1,0 +1,311 @@
+{
+  "extName": {
+    "message": "Save Page as HTML"
+  },
+  "extDescription": {
+    "message": "把正在阅读的网页保存为干净的 HTML 文件，也可导出为 Markdown。"
+  },
+  "actionTitle": {
+    "message": "保存网页为 HTML"
+  },
+  "cmdSaveHtml": {
+    "message": "将当前网页保存为 HTML"
+  },
+  "popupTitle": {
+    "message": "保存网页"
+  },
+  "privateBadge": {
+    "message": "仅本地处理"
+  },
+  "readingPage": {
+    "message": "正在读取当前页面…"
+  },
+  "filenameLabel": {
+    "message": "文件名"
+  },
+  "scopeLabel": {
+    "message": "保存范围"
+  },
+  "pickInPage": {
+    "message": "在页面中选择"
+  },
+  "scopeMain": {
+    "message": "智能正文（推荐）"
+  },
+  "scopePage": {
+    "message": "完整网页"
+  },
+  "scopeSelection": {
+    "message": "当前选中内容"
+  },
+  "scopePicked": {
+    "message": "手动选定区域"
+  },
+  "optMetadata": {
+    "message": "来源信息"
+  },
+  "optClean": {
+    "message": "清理推广"
+  },
+  "preparing": {
+    "message": "正在整理网页内容…"
+  },
+  "pleaseWait": {
+    "message": "请稍候"
+  },
+  "saveHtml": {
+    "message": "保存为 HTML"
+  },
+  "saveHtmlSub": {
+    "message": "下载干净、可直接打开的网页文件"
+  },
+  "saveMarkdown": {
+    "message": "另存为 Markdown"
+  },
+  "copyMarkdown": {
+    "message": "复制 Markdown"
+  },
+  "feedback": {
+    "message": "问题反馈"
+  },
+  "moreTools": {
+    "message": "更多工具 · mdtohtml.app"
+  },
+  "shortcutMac": {
+    "message": "⌃⇧M 快速保存 HTML"
+  },
+  "shortcutOther": {
+    "message": "Alt+Shift+M 快速保存 HTML"
+  },
+  "localFile": {
+    "message": "本地文件"
+  },
+  "errProtected": {
+    "message": "浏览器保护页面无法导出，请在普通网页上使用。"
+  },
+  "errFileAccess": {
+    "message": "请在扩展详情中开启“允许访问文件网址”，然后重试。"
+  },
+  "errCannotRead": {
+    "message": "无法读取此页面。请刷新页面后重试。"
+  },
+  "statChars": {
+    "message": "$1 字符"
+  },
+  "statImages": {
+    "message": "图片 $1/$2"
+  },
+  "statCode": {
+    "message": "代码 $1"
+  },
+  "contentReady": {
+    "message": "内容已准备完成"
+  },
+  "errNoContent": {
+    "message": "没有识别到正文。"
+  },
+  "imagesRemoved": {
+    "message": "有 $1 张图片只有占位图，已从结果中移除。"
+  },
+  "htmlReady": {
+    "message": "HTML 文件已准备好"
+  },
+  "cannotGenerate": {
+    "message": "无法生成 HTML"
+  },
+  "tryOtherScope": {
+    "message": "请更换保存范围后重试"
+  },
+  "extractFailed": {
+    "message": "提取失败，请选择其他范围。"
+  },
+  "mdFailed": {
+    "message": "Markdown 生成失败。"
+  },
+  "saved": {
+    "message": "已保存 $1"
+  },
+  "downloadFailed": {
+    "message": "下载失败，请重试。"
+  },
+  "mdCopied": {
+    "message": "Markdown 已复制"
+  },
+  "copyFailed": {
+    "message": "复制失败，请重试。"
+  },
+  "generatingHtml": {
+    "message": "正在生成 HTML…"
+  },
+  "htmlFailed": {
+    "message": "HTML 生成失败。"
+  },
+  "htmlFailedRetry": {
+    "message": "HTML 生成失败，请重试。"
+  },
+  "pickerFailed": {
+    "message": "无法启动区域选择。"
+  },
+  "feedbackOpenFailed": {
+    "message": "无法打开反馈页面，请发送邮件至 support@mdtohtml.app。"
+  },
+  "noTab": {
+    "message": "找不到当前标签页。"
+  },
+  "untitled": {
+    "message": "未命名页面"
+  },
+  "protectedPage": {
+    "message": "浏览器保护页面不允许扩展读取。"
+  },
+  "cannotReadTab": {
+    "message": "无法读取当前标签页。"
+  },
+  "menuRoot": {
+    "message": "保存网页"
+  },
+  "menuMainHtml": {
+    "message": "保存正文为 HTML"
+  },
+  "menuFullHtml": {
+    "message": "保存完整网页为 HTML"
+  },
+  "menuSelectionHtml": {
+    "message": "保存选中内容为 HTML"
+  },
+  "menuMainMd": {
+    "message": "另存正文为 Markdown"
+  },
+  "menuCopyMd": {
+    "message": "复制正文为 Markdown"
+  },
+  "menuPick": {
+    "message": "手动选择正文区域"
+  },
+  "qSelection": {
+    "message": "当前选区"
+  },
+  "qPicked": {
+    "message": "手动选定"
+  },
+  "qPage": {
+    "message": "完整网页"
+  },
+  "qSite": {
+    "message": "已识别正文"
+  },
+  "qReadability": {
+    "message": "Readability 正文"
+  },
+  "qFallback": {
+    "message": "未识别正文，已使用页面内容"
+  },
+  "qHeuristic": {
+    "message": "启发式正文"
+  },
+  "metaSource": {
+    "message": "来源：$1"
+  },
+  "metaSavedAt": {
+    "message": "保存时间：$1"
+  },
+  "metaAuthor": {
+    "message": "作者：$1"
+  },
+  "metaPublished": {
+    "message": "发布：$1"
+  },
+  "viewOriginal": {
+    "message": "查看原文"
+  },
+  "errEmptyScope": {
+    "message": "所选范围没有可保存的内容。"
+  },
+  "errNoConvertible": {
+    "message": "没有识别到可转换的正文，请尝试完整网页或手动选择。"
+  },
+  "pickerDone": {
+    "message": "已选定内容区域，再次打开扩展即可预览"
+  },
+  "pickerCancelled": {
+    "message": "已取消选择"
+  },
+  "pickerHint": {
+    "message": "移动鼠标选择正文区域 · 点击确认 · Esc 取消"
+  },
+  "copyFailedPopup": {
+    "message": "复制失败，请打开扩展弹窗后重试。"
+  },
+  "fbTitle": {
+    "message": "问题反馈 · Save Page as HTML"
+  },
+  "fbIntro": {
+    "message": "告诉我们遇到的问题或希望增加的功能。"
+  },
+  "fbCategory": {
+    "message": "反馈类型"
+  },
+  "fbCatExport": {
+    "message": "导出问题"
+  },
+  "fbCatImage": {
+    "message": "图片或排版问题"
+  },
+  "fbCatFeature": {
+    "message": "功能建议"
+  },
+  "fbCatOther": {
+    "message": "其他问题"
+  },
+  "fbEmail": {
+    "message": "联系邮箱"
+  },
+  "fbOptional": {
+    "message": "可选"
+  },
+  "fbEmailPh": {
+    "message": "方便我们回复你"
+  },
+  "fbMessage": {
+    "message": "问题描述"
+  },
+  "fbMessagePh": {
+    "message": "请描述发生了什么、你期望的结果，以及是否可以稳定复现。"
+  },
+  "fbMin": {
+    "message": "至少填写 5 个字符"
+  },
+  "fbRelated": {
+    "message": "相关页面"
+  },
+  "fbIncludePage": {
+    "message": "附上页面信息"
+  },
+  "fbCurrentPage": {
+    "message": "当前页面"
+  },
+  "fbPrivacyTitle": {
+    "message": "反馈将发送至 support@mdtohtml.app"
+  },
+  "fbPrivacyBody": {
+    "message": "点击发送后会打开系统默认邮箱，由你最后确认发送。插件不会在后台上传反馈内容。"
+  },
+  "fbSend": {
+    "message": "打开邮箱发送"
+  },
+  "fbCopy": {
+    "message": "复制反馈内容"
+  },
+  "fbMinErr": {
+    "message": "请至少填写 5 个字符的问题描述。"
+  },
+  "fbOpened": {
+    "message": "已打开邮箱，请确认收件人为 $1 后发送。"
+  },
+  "fbCopied": {
+    "message": "反馈内容已复制，可手动发送至 $1。"
+  },
+  "fbCopyFailed": {
+    "message": "复制失败，请手动发送邮件至 $1。"
+  }
+}

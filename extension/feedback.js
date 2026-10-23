@@ -2,7 +2,8 @@
   "use strict";
 
   var SUPPORT_EMAIL = "support@mdtohtml.app";
-  var VERSION = "1.5.0";
+  var api = globalThis.browser || globalThis.chrome;
+  var VERSION = api.runtime.getManifest().version;
   var $ = function (id) { return document.getElementById(id); };
   var params = new URLSearchParams(location.search);
   var pageTitle = (params.get("title") || "").slice(0, 200);
@@ -15,15 +16,16 @@
 
   function feedbackText() {
     var lines = [
-      "反馈类型：" + $("category").value,
-      "联系邮箱：" + ($("email").value.trim() || "未填写"),
-      "插件版本：" + VERSION
+      "Feedback type: " + $("category").value,
+      "Contact email: " + ($("email").value.trim() || "Not provided"),
+      "Extension version: " + VERSION,
+      "Browser language: " + api.i18n.getUILanguage()
     ];
     if ($("includePage").checked && (pageTitle || pageUrl)) {
-      lines.push("页面标题：" + (pageTitle || "未获取"));
-      lines.push("页面地址：" + (pageUrl || "未获取"));
+      lines.push("Page title: " + (pageTitle || "Unknown"));
+      lines.push("Page URL: " + (pageUrl || "Unknown"));
     }
-    lines.push("", "问题描述：", $("message").value.trim());
+    lines.push("", "Message:", $("message").value.trim());
     return lines.join("\n");
   }
 
@@ -35,7 +37,7 @@
   function valid() {
     if (!$("feedbackForm").reportValidity()) return false;
     if ($("message").value.trim().length < 5) {
-      setStatus("请至少填写 5 个字符的问题描述。", true);
+      setStatus(t("fbMinErr"), true);
       $("message").focus();
       return false;
     }
@@ -44,7 +46,7 @@
 
   if (pageTitle || pageUrl) {
     $("pageContext").hidden = false;
-    $("contextTitle").textContent = pageTitle || "当前页面";
+    $("contextTitle").textContent = pageTitle || t("fbCurrentPage");
     $("contextUrl").textContent = pageUrl;
   } else {
     $("includePage").checked = false;
@@ -58,17 +60,17 @@
   $("feedbackForm").addEventListener("submit", function (event) {
     event.preventDefault();
     if (!valid()) return;
-    setStatus("已打开邮箱，请确认收件人为 " + SUPPORT_EMAIL + " 后发送。");
+    setStatus(t("fbOpened", SUPPORT_EMAIL));
     location.href = mailtoUrl();
   });
 
   $("copyFeedback").addEventListener("click", async function () {
     if (!valid()) return;
     try {
-      await navigator.clipboard.writeText("收件人：" + SUPPORT_EMAIL + "\n主题：[mdtohtml Feedback] " + $("category").value + "\n\n" + feedbackText());
-      setStatus("反馈内容已复制，可手动发送至 " + SUPPORT_EMAIL + "。");
+      await navigator.clipboard.writeText("To: " + SUPPORT_EMAIL + "\nSubject: [mdtohtml Feedback] " + $("category").value + "\n\n" + feedbackText());
+      setStatus(t("fbCopied", SUPPORT_EMAIL));
     } catch (_) {
-      setStatus("复制失败，请手动发送邮件至 " + SUPPORT_EMAIL + "。", true);
+      setStatus(t("fbCopyFailed", SUPPORT_EMAIL), true);
     }
   });
 })();

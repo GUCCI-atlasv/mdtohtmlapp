@@ -1,6 +1,13 @@
 const endpoint = process.env.CDP_URL || "http://127.0.0.1:9222";
 const popupUrl = process.env.POPUP_URL || "http://127.0.0.1:8765/extension/popup.html";
 
+// Extension pages now read strings through browser.i18n; serve them the zh_CN catalogue.
+const I18N_STUB = `(() => {
+  const x = new XMLHttpRequest(); x.open("GET", "_locales/zh_CN/messages.json", false); x.send();
+  const m = JSON.parse(x.responseText);
+  globalThis.__i18n = { getUILanguage: () => "zh-CN", getMessage: (k, s) => { const v = m[k] && m[k].message; if (!v) return ""; s = [].concat(s || []); return v.replace(/\\$(\\d)/g, (_, n) => s[n - 1] || ""); } };
+})();`;
+
 const target = await fetch(`${endpoint}/json/new?about:blank`, { method: "PUT" }).then((response) => response.json());
 const socket = new WebSocket(target.webSocketDebuggerUrl);
 const pending = new Map();
@@ -32,8 +39,9 @@ await new Promise((resolve, reject) => {
 await call("Runtime.enable");
 await call("Page.enable");
 await call("Page.addScriptToEvaluateOnNewDocument", {
-  source: `
+  source: I18N_STUB + `
     globalThis.browser = {
+      i18n: globalThis.__i18n,
       tabs: {
         query: async () => [{ id: 7, title: "测试文章", url: "https://example.com/article", favIconUrl: "" }],
         sendMessage: async (_id, message) => {

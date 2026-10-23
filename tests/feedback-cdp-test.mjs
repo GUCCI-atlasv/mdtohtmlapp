@@ -1,6 +1,13 @@
 const endpoint = process.env.CDP_URL || "http://127.0.0.1:9222";
 const feedbackUrl = process.env.FEEDBACK_URL || "http://127.0.0.1:8765/extension/feedback.html?title=%E6%B5%8B%E8%AF%95%E6%96%87%E7%AB%A0&url=https%3A%2F%2Fexample.com%2Farticle";
 
+// Extension pages now read strings through browser.i18n; serve them the zh_CN catalogue.
+const I18N_STUB = `(() => {
+  const x = new XMLHttpRequest(); x.open("GET", "_locales/zh_CN/messages.json", false); x.send();
+  const m = JSON.parse(x.responseText);
+  globalThis.__i18n = { getUILanguage: () => "zh-CN", getMessage: (k, s) => { const v = m[k] && m[k].message; if (!v) return ""; s = [].concat(s || []); return v.replace(/\\$(\\d)/g, (_, n) => s[n - 1] || ""); } };
+})();`;
+
 const target = await fetch(`${endpoint}/json/new?about:blank`, { method: "PUT" }).then((response) => response.json());
 const socket = new WebSocket(target.webSocketDebuggerUrl);
 const pending = new Map();
@@ -32,13 +39,14 @@ await new Promise((resolve, reject) => {
 await call("Runtime.enable");
 await call("Page.enable");
 await call("Page.addScriptToEvaluateOnNewDocument", {
-  source: `Object.defineProperty(navigator, "clipboard", { value: { writeText: async (text) => { globalThis.__copiedFeedback = text; } }, configurable: true });`
+  source: I18N_STUB + `globalThis.browser = { i18n: globalThis.__i18n, runtime: { getManifest: () => ({ version: "1.5.0" }) } };
+Object.defineProperty(navigator, "clipboard", { value: { writeText: async (text) => { globalThis.__copiedFeedback = text; } }, configurable: true });`
 });
 await call("Page.navigate", { url: feedbackUrl });
 await new Promise((resolve) => setTimeout(resolve, 300));
 await call("Runtime.evaluate", {
   expression: `
-    document.getElementById("category").value = "导出问题";
+    document.getElementById("category").value = "Export problem";
     document.getElementById("email").value = "user@example.com";
     document.getElementById("message").value = "导出的图片没有正常显示，请协助排查。";
     document.getElementById("message").dispatchEvent(new Event("input", { bubbles: true }));
@@ -69,7 +77,7 @@ const checks = {
   pageContextCorrect: state.contextTitle === "测试文章" && state.contextUrl === "https://example.com/article",
   counterUpdated: /^\d+ \/ 3000$/.test(state.counter),
   copySucceeded: state.status.includes("反馈内容已复制"),
-  destinationCopied: state.copied.includes("收件人：support@mdtohtml.app"),
+  destinationCopied: state.copied.includes("To: support@mdtohtml.app"),
   descriptionCopied: state.copied.includes("导出的图片没有正常显示")
 };
 

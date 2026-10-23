@@ -4,6 +4,7 @@
   globalThis.__MDHTML_CONTENT_READY__ = true;
 
   var api = globalThis.browser || globalThis.chrome;
+  var t = function (key, subs) { return api.i18n.getMessage(key, subs) || key; };
   var pickedHtml = "";
   var pickerCleanup = null;
 
@@ -124,24 +125,24 @@
     };
     if (scope === "selection") {
       base.root = selectedRoot();
-      base.quality = "当前选区";
+      base.quality = t("qSelection");
       return base;
     }
     if (scope === "picked") {
       base.root = pickedHtml ? rootFromHtml(pickedHtml) : null;
-      base.quality = "手动选定";
+      base.quality = t("qPicked");
       return base;
     }
     if (scope === "page") {
       base.root = document.body;
-      base.quality = "完整网页";
+      base.quality = t("qPage");
       return base;
     }
 
     var specific = siteSpecificRoot();
     if (specific) {
       base.root = specific;
-      base.quality = "已识别正文";
+      base.quality = t("qSite");
       return base;
     }
 
@@ -152,12 +153,12 @@
       base.byline = readable.byline || base.byline;
       base.siteName = readable.siteName || base.siteName;
       base.publishedTime = readable.publishedTime || base.publishedTime;
-      base.quality = "Readability 正文";
+      base.quality = t("qReadability");
       return base;
     }
 
     base.root = heuristicMainRoot();
-    base.quality = base.root === document.body ? "未识别正文，已使用页面内容" : "启发式正文";
+    base.quality = base.root === document.body ? t("qFallback") : t("qHeuristic");
     base.qualityLevel = "warn";
     return base;
   }
@@ -479,7 +480,7 @@
       lines.push("---", "");
       return lines.join("\n");
     }
-    return "> 来源：[" + escapeInlineText(location.hostname || location.href) + "](" + mdUrl(location.href) + ")  \n> 保存时间：" + new Date().toLocaleString() + "\n\n";
+    return "> " + t("metaSource", "[" + escapeInlineText(location.hostname || location.href) + "](" + mdUrl(location.href) + ")") + "  \n> " + t("metaSavedAt", new Date().toLocaleString()) + "\n\n";
   }
 
   function safeFilename(raw) {
@@ -493,10 +494,10 @@
     var title = context.title || document.title || "Saved page";
     var meta = [];
     if (!request || request.metadata !== false) {
-      if (context.byline) meta.push("<span>作者：" + escapeHtml(context.byline) + "</span>");
-      if (context.siteName) meta.push("<span>来源：" + escapeHtml(context.siteName) + "</span>");
-      if (context.publishedTime) meta.push("<span>发布：" + escapeHtml(context.publishedTime) + "</span>");
-      meta.push("<a href=\"" + escapeHtml(location.href) + "\">查看原文</a>");
+      if (context.byline) meta.push("<span>" + t("metaAuthor", escapeHtml(context.byline)) + "</span>");
+      if (context.siteName) meta.push("<span>" + t("metaSource", escapeHtml(context.siteName)) + "</span>");
+      if (context.publishedTime) meta.push("<span>" + t("metaPublished", escapeHtml(context.publishedTime)) + "</span>");
+      meta.push("<a href=\"" + escapeHtml(location.href) + "\">" + escapeHtml(t("viewOriginal")) + "</a>");
     }
     var header = "<header class=\"saved-header\"><h1>" + escapeHtml(title) + "</h1>" +
       (meta.length ? "<p class=\"saved-meta\">" + meta.join("") + "</p>" : "") + "</header>";
@@ -530,10 +531,10 @@
   function prepareMarkdown(request) {
     var scope = request.scope || "main";
     var context = extraction(scope);
-    if (!context.root || (!textOf(context.root) && !context.root.querySelector("img"))) return { ok: false, error: "所选范围没有可保存的内容。" };
+    if (!context.root || (!textOf(context.root) && !context.root.querySelector("img"))) return { ok: false, error: t("errEmptyScope") };
     var converted = toMarkdown(context.root, { cleanContent: request.cleanContent !== false });
     var markdown = ensureDocumentTitle(converted.markdown, context, scope);
-    if (!markdown) return { ok: false, error: "没有识别到可转换的正文，请尝试完整网页或手动选择。" };
+    if (!markdown) return { ok: false, error: t("errNoConvertible") };
     if (request.metadata) markdown = metadataBlock(context, request.frontmatter !== false) + markdown;
     var images = converted.stats.images || { total:0, valid:0, invalid:0 };
     return {
@@ -559,7 +560,7 @@
       return { ok: true, content: request.content || result.markdown, filename: safeFilename(request.filename || result.filename) + ".md", mime: "text/markdown" };
     }
     var context = extraction(request.scope || "main");
-    if (!context.root) return { ok: false, error: "所选范围没有可保存的内容。" };
+    if (!context.root) return { ok: false, error: t("errEmptyScope") };
     return {
       ok: true,
       content: request.scope === "page" ? cleanFullPage() : articleHtml(context, request),
@@ -601,15 +602,15 @@
       if (target) {
         pickedHtml = target.outerHTML;
         cleanup();
-        showPickerNotice("已选定内容区域，再次打开扩展即可预览");
+        showPickerNotice(t("pickerDone"));
       }
     }
-    function keydown(event) { if (event.key === "Escape") { cleanup(); showPickerNotice("已取消选择"); } }
+    function keydown(event) { if (event.key === "Escape") { cleanup(); showPickerNotice(t("pickerCancelled")); } }
     pickerCleanup = cleanup;
     document.addEventListener("mousemove", move, true);
     document.addEventListener("click", choose, true);
     document.addEventListener("keydown", keydown, true);
-    showPickerNotice("移动鼠标选择正文区域 · 点击确认 · Esc 取消");
+    showPickerNotice(t("pickerHint"));
   }
 
   api.runtime.onMessage.addListener(function (request, _sender, sendResponse) {
@@ -628,7 +629,7 @@
     if (request.type === "MDHTML_COPY") {
       var copyResult = prepareMarkdown(request);
       if (!copyResult.ok) { sendResponse(copyResult); return; }
-      navigator.clipboard.writeText(copyResult.markdown).then(function () { sendResponse({ ok: true }); }, function () { sendResponse({ ok: false, error: "复制失败，请打开扩展弹窗后重试。" }); });
+      navigator.clipboard.writeText(copyResult.markdown).then(function () { sendResponse({ ok: true }); }, function () { sendResponse({ ok: false, error: t("copyFailedPopup") }); });
       return true;
     }
     if (request.type === "MDHTML_START_PICKER") {

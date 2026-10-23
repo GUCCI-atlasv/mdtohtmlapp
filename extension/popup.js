@@ -24,7 +24,7 @@
   }
 
   function safeHost(url) {
-    try { return new URL(url).hostname || "本地文件"; } catch (_) { return ""; }
+    try { return new URL(url).hostname || t("localFile"); } catch (_) { return ""; }
   }
 
   function safeFilename(value) {
@@ -32,14 +32,14 @@
   }
 
   async function sendToPage(message) {
-    if (!currentTab || forbidden(currentTab.url)) throw new Error("浏览器保护页面无法导出，请在普通网页上使用。");
+    if (!currentTab || forbidden(currentTab.url)) throw new Error(t("errProtected"));
     try {
       await api.scripting.executeScript({ target: { tabId: currentTab.id }, files: ["vendor/readability.js", "content.js"] });
       return await api.tabs.sendMessage(currentTab.id, message);
     } catch (error) {
       throw new Error(/^file:/i.test(currentTab.url || "")
-        ? "请在扩展详情中开启“允许访问文件网址”，然后重试。"
-        : "无法读取此页面。请刷新页面后重试。");
+        ? t("errFileAccess")
+        : t("errCannotRead"));
     }
   }
 
@@ -54,10 +54,10 @@
 
   function updateStats(result) {
     var parts = [];
-    if (result && result.characters) parts.push(result.characters.toLocaleString() + " 字符");
-    if (result && result.imageTotal) parts.push("图片 " + result.imageValid + "/" + result.imageTotal);
-    if (result && result.codeBlocks) parts.push("代码 " + result.codeBlocks);
-    $("stats").textContent = parts.length ? parts.join(" · ") : "内容已准备完成";
+    if (result && result.characters) parts.push(t("statChars", result.characters.toLocaleString()));
+    if (result && result.imageTotal) parts.push(t("statImages", [String(result.imageValid), String(result.imageTotal)]));
+    if (result && result.codeBlocks) parts.push(t("statCode", String(result.codeBlocks)));
+    $("stats").textContent = parts.length ? parts.join(" · ") : t("contentReady");
   }
 
   async function persist() {
@@ -72,30 +72,30 @@
     var token = ++preparing;
     contentReady = false;
     toggleButtons(true);
-    $("summaryTitle").textContent = "正在整理网页内容…";
-    $("stats").textContent = "请稍候";
+    $("summaryTitle").textContent = t("preparing");
+    $("stats").textContent = t("pleaseWait");
     setStatus("");
     try {
       var result = await sendToPage(Object.assign({ type: "MDHTML_PREPARE" }, options()));
       if (token !== preparing) return;
-      if (!result || !result.ok) throw new Error((result && result.error) || "没有识别到正文。");
+      if (!result || !result.ok) throw new Error((result && result.error) || t("errNoContent"));
       if (!filenameTouched) $("filename").value = result.filename || "page";
       var qualityParts = [result.quality || ""];
-      if (result.imageTotal) qualityParts.push("图片 " + result.imageValid + "/" + result.imageTotal);
-      if (result.codeBlocks) qualityParts.push("代码 " + result.codeBlocks);
+      if (result.imageTotal) qualityParts.push(t("statImages", [String(result.imageValid), String(result.imageTotal)]));
+      if (result.codeBlocks) qualityParts.push(t("statCode", String(result.codeBlocks)));
       $("quality").textContent = qualityParts.filter(Boolean).join(" · ");
       $("quality").classList.toggle("warn", result.qualityLevel === "warn");
-      if (result.imageInvalid) setStatus("有 " + result.imageInvalid + " 张图片只有占位图，已从结果中移除。", "warn");
-      $("summaryTitle").textContent = "HTML 文件已准备好";
+      if (result.imageInvalid) setStatus(t("imagesRemoved", String(result.imageInvalid)), "warn");
+      $("summaryTitle").textContent = t("htmlReady");
       updateStats(result);
       contentReady = true;
       await persist();
     } catch (error) {
       if (token !== preparing) return;
       $("quality").textContent = "";
-      $("summaryTitle").textContent = "无法生成 HTML";
-      $("stats").textContent = "请更换保存范围后重试";
-      setStatus(error.message || "提取失败，请选择其他范围。", "error");
+      $("summaryTitle").textContent = t("cannotGenerate");
+      $("stats").textContent = t("tryOtherScope");
+      setStatus(error.message || t("extractFailed"), "error");
     } finally {
       if (token === preparing) {
         toggleButtons(!contentReady);
@@ -122,11 +122,11 @@
         format: "markdown",
         filename: safeFilename($("filename").value)
       }, options()));
-      if (!result || !result.ok) throw new Error((result && result.error) || "Markdown 生成失败。");
+      if (!result || !result.ok) throw new Error((result && result.error) || t("mdFailed"));
       await download(result.content, result.filename, result.mime);
-      setStatus("已保存 " + result.filename);
+      setStatus(t("saved", result.filename));
     } catch (error) {
-      setStatus(error.message || "下载失败，请重试。", "error");
+      setStatus(error.message || t("downloadFailed"), "error");
     } finally { toggleButtons(false); }
   }
 
@@ -138,35 +138,35 @@
         format: "markdown",
         filename: safeFilename($("filename").value)
       }, options()));
-      if (!result || !result.ok) throw new Error((result && result.error) || "Markdown 生成失败。");
+      if (!result || !result.ok) throw new Error((result && result.error) || t("mdFailed"));
       await navigator.clipboard.writeText(result.content);
-      setStatus("Markdown 已复制");
+      setStatus(t("mdCopied"));
     } catch (_) {
-      setStatus("复制失败，请重试。", "error");
+      setStatus(t("copyFailed"), "error");
     }
   }
 
   async function saveHtml() {
     toggleButtons(true);
-    setStatus("正在生成 HTML…", "info");
+    setStatus(t("generatingHtml"), "info");
     try {
       var result = await sendToPage(Object.assign({
         type: "MDHTML_EXPORT",
         format: "html",
         filename: safeFilename($("filename").value)
       }, options()));
-      if (!result || !result.ok) throw new Error((result && result.error) || "HTML 生成失败。");
+      if (!result || !result.ok) throw new Error((result && result.error) || t("htmlFailed"));
       await download(result.content, result.filename, result.mime);
-      setStatus("已保存 " + result.filename);
+      setStatus(t("saved", result.filename));
     } catch (error) {
-      setStatus(error.message || "HTML 生成失败，请重试。", "error");
+      setStatus(error.message || t("htmlFailedRetry"), "error");
     } finally { toggleButtons(false); }
   }
 
   async function pickContent() {
     try {
       var result = await sendToPage({ type: "MDHTML_START_PICKER" });
-      if (!result || !result.ok) throw new Error("无法启动区域选择。");
+      if (!result || !result.ok) throw new Error(t("pickerFailed"));
       window.close();
     } catch (error) { setStatus(error.message, "error"); }
   }
@@ -184,8 +184,8 @@
   async function init() {
     var tabs = await api.tabs.query({ active: true, currentWindow: true });
     currentTab = tabs[0];
-    if (!currentTab) throw new Error("找不到当前标签页。");
-    $("pageTitle").textContent = currentTab.title || "未命名页面";
+    if (!currentTab) throw new Error(t("noTab"));
+    $("pageTitle").textContent = currentTab.title || t("untitled");
     $("pageUrl").textContent = safeHost(currentTab.url);
     if (currentTab.favIconUrl) {
       $("favicon").src = currentTab.favIconUrl;
@@ -197,7 +197,7 @@
     if (typeof saved.metadata === "boolean") $("metadata").checked = saved.metadata;
     if (typeof saved.cleanContent === "boolean") $("cleanContent").checked = saved.cleanContent;
     if (forbidden(currentTab.url)) {
-      setStatus("浏览器保护页面不允许扩展读取。", "error");
+      setStatus(t("protectedPage"), "error");
       toggleButtons(true);
       $("pickContent").disabled = true;
       return;
@@ -220,8 +220,8 @@
   $("saveHtml").addEventListener("click", saveHtml);
   $("pickContent").addEventListener("click", pickContent);
   $("openFeedback").addEventListener("click", function () {
-    openFeedback().catch(function () { setStatus("无法打开反馈页面，请发送邮件至 support@mdtohtml.app。", "error"); });
+    openFeedback().catch(function () { setStatus(t("feedbackOpenFailed"), "error"); });
   });
-  if (!/Mac/i.test(navigator.platform)) $("shortcut").textContent = "Alt+Shift+M 快速保存 HTML";
-  init().catch(function (error) { setStatus(error.message || "无法读取当前标签页。", "error"); toggleButtons(true); });
+  if (!/Mac/i.test(navigator.platform)) $("shortcut").textContent = t("shortcutOther");
+  init().catch(function (error) { setStatus(error.message || t("cannotReadTab"), "error"); toggleButtons(true); });
 })();

@@ -1,9 +1,17 @@
 {
   "manifest_version": 3,
-  "name": "Save Page as HTML",
+  "name": "__MSG_extName__",
   "version": "1.5.0",
-  "description": "Save pages as clean HTML files, keep Markdown as a secondary option, and send feedback from the extension.",
-  "permissions": ["activeTab", "scripting", "downloads", "storage", "contextMenus", "clipboardWrite"],
+  "default_locale": "en",
+  "description": "__MSG_extDescription__",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads",
+    "storage",
+    "contextMenus",
+    "clipboardWrite"
+  ],
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -11,7 +19,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "Save page as HTML",
+    "default_title": "__MSG_actionTitle__",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
@@ -20,8 +28,11 @@
   },
   "commands": {
     "save-as-html": {
-      "suggested_key": { "default": "Alt+Shift+M", "mac": "MacCtrl+Shift+M" },
-      "description": "Save the current page as HTML"
+      "suggested_key": {
+        "default": "Alt+Shift+M",
+        "mac": "MacCtrl+Shift+M"
+      },
+      "description": "__MSG_cmdSaveHtml__"
     }
   },
   "background": {
