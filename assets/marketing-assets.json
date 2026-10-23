@@ -1,0 +1,58 @@
+[
+  {
+    "file": "/assets/og-pdf-to-markdown.png",
+    "width": 1200,
+    "height": 630,
+    "alt": "PDF to Markdown: source and converted document illustration",
+    "priority": "P0"
+  },
+  {
+    "file": "/assets/og-html-to-markdown.png",
+    "width": 1200,
+    "height": 630,
+    "alt": "HTML to Markdown: source and converted document illustration",
+    "priority": "P1"
+  },
+  {
+    "file": "/assets/og-markdown-to-pdf.png",
+    "width": 1200,
+    "height": 630,
+    "alt": "Markdown to PDF: source and converted document illustration",
+    "priority": "P1"
+  },
+  {
+    "file": "/assets/og-html-to-pdf.png",
+    "width": 1200,
+    "height": 630,
+    "alt": "HTML to PDF: source and converted document illustration",
+    "priority": "P1"
+  },
+  {
+    "file": "/assets/pdf-to-markdown-demo.png",
+    "width": 1200,
+    "height": 630,
+    "alt": "Sample PDF and matching Markdown shown side by side",
+    "priority": "P0"
+  },
+  {
+    "file": "/assets/pdf-to-markdown-hero.png",
+    "width": 1600,
+    "height": 900,
+    "alt": "PDF drop zone beside a Markdown preview; workflow illustration",
+    "priority": "P0"
+  },
+  {
+    "file": "/assets/markdown-cheatsheet-cover.png",
+    "width": 1200,
+    "height": 630,
+    "alt": "Markdown cheat sheet with headings, emphasis, lists and links",
+    "priority": "P1"
+  },
+  {
+    "file": "/assets/privacy-no-upload.png",
+    "width": 1200,
+    "height": 630,
+    "alt": "Local files flow from your device through browser conversion back to your device",
+    "priority": "P1"
+  }
+]

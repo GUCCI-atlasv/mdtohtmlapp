@@ -17,7 +17,8 @@ test("feedback page exposes a complete, accessible support form", () => {
   assert.match(feedback, /id="email" type="email"/);
   assert.match(feedback, /id="message" required minlength="5" maxlength="3000"/);
   assert.match(feedback, /role="status" aria-live="polite"/);
-  assert.doesNotMatch(feedback, /beacon\.js|ccc-monitor/, "feedback form must not load analytics");
+  assert.doesNotMatch(feedback, /beacon\.js|ccc-monitor/, "feedback form must not load the site beacon");
+  assert.match(feedback, /G-Q9VBY5V182/, "feedback page includes GA4");
 });
 
 test("feedback is addressed to the support mailbox with a copy fallback", () => {

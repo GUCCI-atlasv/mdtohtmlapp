@@ -46,10 +46,11 @@ test("the social card exists at 1200x630 and stays a reasonable size", () => {
 test("every shared page advertises the social card with matching dimensions", () => {
   for (const page of SHARED_PAGES) {
     const source = read(page);
-    assert.ok(source.includes(`<meta property="og:image" content="${CARD}">`), `og:image missing in ${page}`);
+    const card = page === "index.html" ? CARD : page.startsWith("markdown-cheatsheet/") ? "https://mdtohtml.app/assets/markdown-cheatsheet-cover.png" : `https://mdtohtml.app/assets/og-${page.split("/")[0]}.png`;
+    assert.ok(source.includes(`<meta property="og:image" content="${card}">`), `og:image missing in ${page}`);
     assert.ok(source.includes('<meta property="og:image:width" content="1200">'), `og:image:width missing in ${page}`);
     assert.ok(source.includes('<meta property="og:image:height" content="630">'), `og:image:height missing in ${page}`);
-    assert.ok(source.includes(`<meta name="twitter:image" content="${CARD}">`), `twitter:image missing in ${page}`);
+    assert.ok(source.includes(`<meta name="twitter:image" content="${card}">`), `twitter:image missing in ${page}`);
     assert.ok(source.includes('name="twitter:card" content="summary_large_image"'), `twitter:card must be summary_large_image in ${page}`);
     assert.match(source, /<meta property="og:image:alt" content="[^"]{20,}">/, `og:image:alt missing or too short in ${page}`);
   }
@@ -57,7 +58,7 @@ test("every shared page advertises the social card with matching dimensions", ()
 
 test("the cheat sheet card comes from the content source, not hardcoded markup", () => {
   const content = JSON.parse(read("content/cheatsheet.json"));
-  assert.equal(content.meta.socialImage, CARD);
+  assert.equal(content.meta.socialImage, "https://mdtohtml.app/assets/markdown-cheatsheet-cover.png");
   assert.ok(content.meta.socialImageAlt.length > 20);
   const generator = read("build/gen-cheatsheet.js");
   assert.match(generator, /content\.meta\.socialImage/);
