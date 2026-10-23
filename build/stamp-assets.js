@@ -18,6 +18,7 @@ const HTML_FILES = [
   "terms/index.html",
   "privacy/index.html",
   "feedback/index.html",
+  "welcome/index.html",
   "html-to-markdown/index.html",
   "pdf-to-markdown/index.html",
   "markdown-to-pdf/index.html",

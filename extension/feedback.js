@@ -2,7 +2,7 @@
   "use strict";
 
   var SUPPORT_EMAIL = "support@mdtohtml.app";
-  var VERSION = "1.4.0";
+  var VERSION = "1.5.0";
   var $ = function (id) { return document.getElementById(id); };
   var params = new URLSearchParams(location.search);
   var pageTitle = (params.get("title") || "").slice(0, 200);

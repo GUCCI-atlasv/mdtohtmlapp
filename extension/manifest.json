@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Save Page as HTML",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Save pages as clean HTML files, keep Markdown as a secondary option, and send feedback from the extension.",
   "permissions": ["activeTab", "scripting", "downloads", "storage", "contextMenus", "clipboardWrite"],
   "icons": {

@@ -41,6 +41,19 @@
   if (params.get("product") === "extension") $("product").value = "Browser Extension";
   if (params.get("url")) $("pageUrl").value = params.get("url").slice(0, 1200);
 
+  // Opened by the extension's setUninstallURL: ask why the user left.
+  if (params.get("reason") === "uninstall") {
+    $("product").value = "Browser Extension";
+    var option = document.createElement("option");
+    option.value = "Uninstall reason" + (params.get("v") ? " (v" + params.get("v").slice(0, 20) + ")" : "");
+    option.textContent = "Why I uninstalled";
+    $("category").prepend(option);
+    $("category").value = option.value;
+    document.querySelector(".feedback-hero h1").textContent = "Sorry to see you go.";
+    document.querySelector(".feedback-hero p").textContent = "Save Page as HTML has been removed. One sentence on what went wrong or what was missing helps us fix it for everyone.";
+    $("message").placeholder = "For example: it didn't work on a site I use, the saved file looked wrong, I needed a different format…";
+  }
+
   $("message").addEventListener("input", function () {
     $("counter").textContent = this.value.length + " / 3000";
     setStatus("");

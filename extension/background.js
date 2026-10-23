@@ -45,7 +45,27 @@ async function copyMarkdown(tab, scope) {
   await showBadge("✓");
 }
 
-api.runtime.onInstalled.addListener(async function () {
+// Links back to mdtohtml.app carry UTM tags so GA4 can attribute extension traffic.
+function siteUrl(path, medium, extra) {
+  var url = new URL(path, "https://mdtohtml.app");
+  Object.entries(extra || {}).forEach(function (kv) { url.searchParams.set(kv[0], kv[1]); });
+  url.searchParams.set("utm_source", "chrome_extension");
+  url.searchParams.set("utm_medium", medium);
+  url.searchParams.set("utm_campaign", "save_page_as_html");
+  return url.href;
+}
+
+// Re-registered on every service-worker start; the uninstall page asks why the user left.
+api.runtime.setUninstallURL(siteUrl("/feedback/", "uninstall", {
+  product: "extension",
+  reason: "uninstall",
+  v: api.runtime.getManifest().version
+}));
+
+api.runtime.onInstalled.addListener(async function (details) {
+  if (details && details.reason === "install") {
+    api.tabs.create({ url: siteUrl("/welcome/", "welcome") });
+  }
   await api.contextMenus.removeAll();
   api.contextMenus.create({ id: "mdhtml-root", title: "保存网页", contexts: ["page", "selection"] });
   api.contextMenus.create({ id: "mdhtml-save-page-html", parentId: "mdhtml-root", title: "保存正文为 HTML", contexts: ["page", "selection"] });

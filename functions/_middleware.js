@@ -92,7 +92,7 @@ export async function onRequest(context) {
   path = PATH_ALIASES.get(path.toLowerCase()) || path;
 
   // Legal pages: always trailing slash (CF Pages directory index)
-  if (path === "/terms" || path === "/privacy" || path === "/feedback" || path === "/markdown-cheatsheet" || path === "/blog") {
+  if (path === "/terms" || path === "/privacy" || path === "/feedback" || path === "/welcome" || path === "/markdown-cheatsheet" || path === "/blog") {
     path = `${path}/`;
   }
 
