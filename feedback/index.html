@@ -7,35 +7,81 @@
 <meta name="description" content="Send feedback, report an issue, or request a feature for mdtohtml and the Save Page as HTML browser extension.">
 <link rel="canonical" href="https://mdtohtml.app/feedback/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=1f53051d82">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q9VBY5V182"></script>
+<link rel="stylesheet" href="/assets/extension-pages.css?v=347d5f8574">
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-Q9VBY5V182');
+  (function () {
+    var p = new URLSearchParams(location.search);
+    if (location.pathname === '/feedback/' && p.get('reason') === 'uninstall') {
+      document.documentElement.classList.add('leaving');
+      document.title = 'Uninstall feedback | Save Page as HTML';
+    }
+    // Only the extension's known campaign fields belong in page analytics.
+    var clean = new URL(location.pathname, location.origin);
+    var allowed = {utm_source:['chrome_extension'],utm_medium:['welcome','uninstall','popup'],utm_campaign:['save_page_as_html'],product:['extension'],reason:['uninstall']};
+    Object.keys(allowed).forEach(function (key) {
+      if (allowed[key].includes(p.get(key))) clean.searchParams.set(key, p.get(key));
+    });
+    if (/^\d{1,5}(?:\.\d{1,5}){1,3}$/.test(p.get('v') || '')) clean.searchParams.set('v', p.get('v'));
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Q9VBY5V182', {page_location:clean.href, page_referrer:document.referrer.split(/[?#]/)[0]});
+  })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q9VBY5V182"></script>
+<script defer src="/assets/extension-pages.js?v=f2599c7f02"></script>
 </head>
-<body>
-
-<nav>
-  <a class="logo" href="/"><span class="mark">HTML</span>mdtohtml</a>
-  <div class="nav-right">
-    <a href="/">Markdown → HTML</a>
-    <a href="/html-to-markdown/">HTML → Markdown</a>
-    <a href="/pdf-to-markdown/">PDF → Markdown</a>
-    <a href="/markdown-to-pdf/">Markdown → PDF</a>
-    <a href="/html-to-pdf/">HTML → PDF</a>
-  <a class="nav-text-link" href="/blog/">Blog</a>
+<body class="ext-pages">
+<nav aria-label="Main">
+  <a class="logo" href="/"><span class="mark" aria-hidden="true">HTML</span>mdtohtml</a>
+  <div class="ext-nav">
+    <a class="more-tools" href="/" data-cn="在线工具" data-tw="線上工具">Web tools</a>
+    <a href="/welcome/" data-cn="使用指南" data-tw="使用指南">Quick start</a>
+    <label class="locales" hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+      <select id="guideLanguage" aria-label="Language / 语言 / 語言"><option value="en">English</option><option value="cn">简体中文</option><option value="tw">繁體中文</option></select>
+    </label>
   </div>
 </nav>
-
-<main class="feedback-page">
+<main class="exit-page" id="uninstall" hidden>
+  <header>
+    <div class="app-id"><span class="appmark" aria-hidden="true">HTML</span>Save Page as HTML <span id="removedVersion" hidden></span></div>
+    <h1 data-cn="你为什么卸载了插件？" data-tw="你為什麼移除了擴充功能？">Why did you uninstall?</h1>
+    <p data-cn="感谢试用。选一个原因就可以，也可以直接关闭此页。" data-tw="感謝試用。選一個原因即可，也可以直接關閉此頁。">Thanks for trying it. One answer is enough, and you can close this tab anytime.</p>
+  </header>
+  <form id="exitForm">
+    <fieldset>
+      <legend data-cn="主要原因" data-tw="主要原因">Main reason</legend>
+      <div class="reasons">
+        <label><input type="radio" name="why" value="images"><span data-cn="图片缺失" data-tw="圖片遺失">Images were missing</span></label>
+        <label><input type="radio" name="why" value="layout"><span data-cn="排版和原文不一致" data-tw="排版和原文不一致">The layout looked wrong</span></label>
+        <label><input type="radio" name="why" value="content"><span data-cn="正文提取不完整" data-tw="文章內容不完整">It missed part of the article</span></label>
+        <label><input type="radio" name="why" value="failed"><span data-cn="文件保存失败" data-tw="無法儲存檔案">I couldn’t save the file</span></label>
+        <label><input type="radio" name="why" value="pdf"><span data-cn="编辑或导出 PDF 不方便" data-tw="編輯或匯出 PDF 不方便">Editing or PDF export was difficult</span></label>
+        <label><input type="radio" name="why" value="permissions"><span data-cn="担心隐私或权限问题" data-tw="擔心隱私或權限問題">I had privacy concerns</span></label>
+        <label><input type="radio" name="why" value="once"><span data-cn="只需要用一次" data-tw="只需要用一次">I only needed it once</span></label>
+        <label><input type="radio" name="why" value="other"><span data-cn="其他原因" data-tw="其他原因">Something else</span></label>
+      </div>
+    </fieldset>
+    <label class="extra-label" for="exitNote"><span data-cn="想再补充几句吗？" data-tw="還想補充什麼嗎？">Anything to add?</span><small data-cn="选填" data-tw="選填">Optional</small></label>
+    <textarea id="exitNote" maxlength="1500" rows="3" placeholder="What were you trying to save?" data-cn="你当时想保存什么内容？" data-tw="你當時想儲存什麼內容？"></textarea>
+    <label class="opt-in"><input type="checkbox" id="exitBrowser"><span data-cn="附上浏览器信息，帮助排查问题" data-tw="附上瀏覽器資訊，協助排查問題">Include browser information for troubleshooting</span></label>
+    <div class="exit-actions">
+      <button type="submit" class="ext-action"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span data-cn="打开邮件草稿" data-tw="開啟郵件草稿">Open email draft</span></button>
+      <button type="button" class="copy-action" id="copyExit"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></svg><span data-cn="复制反馈" data-tw="複製意見">Copy feedback</span></button>
+    </div>
+    <p class="privacy-line"><span data-cn="反馈只会在你确认发送邮件后送达" data-tw="意見只會在你確認寄出郵件後送達">Only sent when you send the email to</span> <a href="mailto:support@mdtohtml.app">support@mdtohtml.app</a>.</p>
+    <p id="exitStatus" aria-live="polite" role="status"></p>
+    <textarea id="exitFallback" hidden readonly rows="6" aria-label="Copy feedback manually"></textarea>
+    <a class="exit-help" id="exitHelp" hidden href="/welcome/#images" data-cn="查看保存图片的说明 →" data-tw="查看儲存圖片的說明 →">See how image recovery works →</a>
+  </form>
+</main>
+<main class="feedback-page" id="support">
   <header class="feedback-hero">
     <span class="feedback-kicker">FEEDBACK &amp; SUPPORT</span>
     <h1>How can we help?</h1>
@@ -47,7 +93,7 @@
     <form class="feedback-form" id="feedbackForm">
       <div class="feedback-form-head">
         <h2>Send feedback</h2>
-        <p>We usually need a short description and the affected page to understand the issue.</p>
+        <p>Describe the issue and include a public link if it helps.</p>
       </div>
 
       <div class="feedback-grid">
@@ -87,7 +133,7 @@
       <div class="feedback-count"><span>Minimum 5 characters</span><span id="counter">0 / 3000</span></div>
 
       <label class="feedback-check">
-        <input id="includeBrowser" type="checkbox" checked>
+        <input id="includeBrowser" type="checkbox">
         <span>Include browser information to help diagnose technical issues</span>
       </label>
 
@@ -107,12 +153,12 @@
       <div>
         <span class="aside-number">01</span>
         <h2>For export issues</h2>
-        <p>Include the source page URL and tell us whether you saved HTML, Markdown, or PDF.</p>
+        <p>Tell us whether you saved offline HTML, standard HTML, Markdown, or PDF. Only share a page link if it is safe to do so.</p>
       </div>
       <div>
         <span class="aside-number">02</span>
         <h2>For extension issues</h2>
-        <p>Mention your browser and whether the issue affects every page or only one website.</p>
+        <p>For missing images, tell us the embedded image count and whether Recover from loaded page helped.</p>
       </div>
       <div>
         <span class="aside-number">03</span>
@@ -123,13 +169,10 @@
   </div>
 </main>
 
+<script defer src="/assets/feedback.js?v=6f2870061b"></script>
 <footer>
-  <span>© 2026 mdtohtml.app — your content never leaves your browser.</span>
-  <span>
-    <a href="mailto:support@mdtohtml.app">support@mdtohtml.app</a><a href="/feedback/">Feedback</a><a href="/blog/">Blog</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a>
-  </span>
+  <span>© 2026 mdtohtml.app</span>
+  <span><a href="mailto:support@mdtohtml.app">support@mdtohtml.app</a><a href="/blog/" data-cn="博客" data-tw="部落格">Blog</a><a href="/terms/" data-cn="条款" data-tw="條款">Terms</a><a href="/privacy/" data-cn="隐私" data-tw="隱私權">Privacy</a></span>
 </footer>
-
-<script src="/assets/feedback.js?v=2dd65ff009"></script>
 </body>
 </html>

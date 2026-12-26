@@ -4,90 +4,125 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Welcome to Save Page as HTML | mdtohtml</title>
-<meta name="description" content="Save Page as HTML is installed. Learn the three ways to save a clean HTML file, and try the free Markdown, HTML and PDF tools on mdtohtml.app.">
+<meta name="description" content="Learn how to save an article with images, keep a Markdown copy, or edit and print to PDF.">
 <meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://mdtohtml.app/welcome/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=1f53051d82">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q9VBY5V182"></script>
+<link rel="stylesheet" href="/assets/extension-pages.css?v=347d5f8574">
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-Q9VBY5V182');
+  (function () {
+    var p = new URLSearchParams(location.search);
+    if (location.pathname === '/feedback/' && p.get('reason') === 'uninstall') {
+      document.documentElement.classList.add('leaving');
+      document.title = 'Uninstall feedback | Save Page as HTML';
+    }
+    // Only the extension's known campaign fields belong in page analytics.
+    var clean = new URL(location.pathname, location.origin);
+    var allowed = {utm_source:['chrome_extension'],utm_medium:['welcome','uninstall','popup'],utm_campaign:['save_page_as_html'],product:['extension'],reason:['uninstall']};
+    Object.keys(allowed).forEach(function (key) {
+      if (allowed[key].includes(p.get(key))) clean.searchParams.set(key, p.get(key));
+    });
+    if (/^\d{1,5}(?:\.\d{1,5}){1,3}$/.test(p.get('v') || '')) clean.searchParams.set('v', p.get('v'));
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Q9VBY5V182', {page_location:clean.href, page_referrer:document.referrer.split(/[?#]/)[0]});
+  })();
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q9VBY5V182"></script>
+<script defer src="/assets/extension-pages.js?v=f2599c7f02"></script>
 </head>
-<body>
-
-<nav>
-  <a class="logo" href="/"><span class="mark">HTML</span>mdtohtml</a>
-  <div class="nav-right">
-    <a href="/">Markdown → HTML</a>
-    <a href="/html-to-markdown/">HTML → Markdown</a>
-    <a href="/pdf-to-markdown/">PDF → Markdown</a>
-    <a href="/markdown-to-pdf/">Markdown → PDF</a>
-    <a href="/html-to-pdf/">HTML → PDF</a>
-  <a class="nav-text-link" href="/blog/">Blog</a>
+<body class="ext-pages">
+<nav aria-label="Main">
+  <a class="logo" href="/"><span class="mark" aria-hidden="true">HTML</span>mdtohtml</a>
+  <div class="ext-nav">
+    <a class="more-tools" href="/" data-cn="在线工具" data-tw="線上工具">Web tools</a>
+    <a href="/feedback/?product=extension" data-cn="反馈" data-tw="意見回饋">Feedback</a>
+    <label class="locales" hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+      <select id="guideLanguage" aria-label="Language / 语言 / 語言"><option value="en">English</option><option value="cn">简体中文</option><option value="tw">繁體中文</option></select>
+    </label>
   </div>
 </nav>
-
-<main class="feedback-page">
-  <header class="feedback-hero">
-    <span class="feedback-kicker">SAVE PAGE AS HTML</span>
-    <h1>You're all set.</h1>
-    <p>The extension is installed. Pages are processed in your browser and never uploaded to a server.</p>
-  </header>
-
-  <div class="feedback-layout">
-    <aside class="feedback-aside">
-      <div>
-        <span class="aside-number">01</span>
-        <h2>Pin it to your toolbar</h2>
-        <p>Click the puzzle icon next to the address bar, then the pin beside <b>Save Page as HTML</b>, so it is one click away.</p>
+<main class="guide">
+  <div id="quickstart">
+    <section class="first-save">
+      <div class="start">
+        <div class="app-id" id="guideId"><span class="appmark" aria-hidden="true">HTML</span>Save Page as HTML</div>
+        <div class="app-id" id="installedId" hidden><span class="checkmark" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 20 20"><path d="m4 10 4 4 8-9"/></svg></span><span data-cn="Save Page as HTML 已安装" data-tw="已安裝 Save Page as HTML">Save Page as HTML installed</span></div>
+        <h1 data-cn="保存你的第一个网页" data-tw="儲存你的第一個網頁">Save your first page.</h1>
+        <p class="lead" data-cn="把文章和图片存为一个 HTML 文件，断网也能阅读。" data-tw="將文章與圖片存成一個 HTML 檔案，離線也能閱讀。">Keep an article and its images in one HTML file you can read offline.</p>
+        <ol class="steps-guide">
+          <li>
+            <h2 data-cn="把插件固定到工具栏" data-tw="將擴充功能固定到工具列">Pin the extension</h2>
+            <p data-cn="点击 Chrome 地址栏旁的拼图图标，再点击 Save Page as HTML 旁的图钉。" data-tw="點選 Chrome 網址列旁的拼圖圖示，再點選 Save Page as HTML 旁的圖釘。">Click the puzzle piece in Chrome’s toolbar, then the pin next to Save Page as HTML.</p>
+          </li>
+          <li>
+            <h2 data-cn="打开一篇文章" data-tw="開啟一篇文章">Open an article</h2>
+            <p data-cn="点击工具栏上的 HTML 图标。可保存正文、选中文字或手动选定的区域。" data-tw="點選工具列上的 HTML 圖示。可儲存文章、選取的文字或指定區域。">Click the HTML icon. Keep the main content, select text, or pick an area on the page.</p>
+          </li>
+          <li>
+            <h2 data-cn="选择「保存离线 HTML」" data-tw="選擇「儲存離線 HTML」">Choose Save offline HTML</h2>
+            <p data-cn="有支持的外链图片时会显示此选项。请保持弹窗打开，直到图片处理完毕。" data-tw="有支援的外部圖片時會顯示此選項。請保持視窗開啟，直到圖片處理完畢。">This option appears for supported images. Keep the popup open while they’re saved.</p>
+          </li>
+        </ol>
+        <a class="ext-action sample-launch" href="#sample" hidden><span data-cn="试试示例文章" data-tw="試試範例文章">Try a sample article</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
       </div>
-      <div>
-        <span class="aside-number">02</span>
-        <h2>Save the page you are reading</h2>
-        <p>Click the toolbar icon and choose <b>Save as HTML</b>, or press <b>Alt+Shift+M</b> (<b>Control+Shift+M</b> on Mac) to save the main content instantly.</p>
+      <div class="stage" aria-hidden="true">
+        <div class="paper">
+          <div class="chrome-bar"><i></i><i></i><i></i><span>mdtohtml.app</span><b>HTML</b><svg width="18" height="18" viewBox="0 0 24 24"><path d="M3 9V5h5a3 3 0 1 1 6 0h5v5a3 3 0 1 1 0 6v5h-5a3 3 0 1 0-6 0H3v-5a3 3 0 1 0 0-6z"/></svg></div>
+          <div class="article-art"><small>FIELD NOTES &nbsp; / &nbsp; 01</small><strong data-cn="书桌上的新伙伴" data-tw="書桌上的新夥伴">My new desk mate</strong>
+          <div class="photo"></div><i></i><i></i><i></i></div>
+        </div>
+        <div class="mini-popup">
+          <div class="mini-head"><b>HTML</b>Save Page as HTML</div>
+          <div class="mini-description"><small>mdtohtml.app</small><strong data-cn="书桌上的新伙伴" data-tw="書桌上的新夥伴">My new desk mate</strong><span data-cn="找到 1 张图片" data-tw="找到 1 張圖片">1 image found</span></div>
+          <div class="mini-buttons"><span data-cn="保存离线 HTML" data-tw="儲存離線 HTML">Save offline HTML</span><span data-cn="普通 HTML" data-tw="一般 HTML">Standard HTML</span></div>
+          <div class="mini-edit"><span data-cn="编辑并导出 PDF" data-tw="編輯並匯出 PDF">Edit &amp; export PDF</span><span>→</span></div>
+        </div>
       </div>
+    </section>
+    <section class="formats">
+      <h2 data-cn="其他保存方式" data-tw="其他儲存方式">More ways to save</h2>
       <div>
-        <span class="aside-number">03</span>
-        <h2>Right-click for more</h2>
-        <p>Right-click any page to save the full page, only your selection, or Markdown — or pick the exact area to keep.</p>
+        <section><h3 data-cn="普通 HTML" data-tw="一般 HTML">Standard HTML</h3>
+          <p data-cn="保留原图链接，文件更小。查看外链图片时需要联网。快捷键也使用这种方式。" data-tw="保留原圖連結，檔案較小。查看外部圖片時需要連網。快速鍵也使用此方式。">Keep the original image links for a smaller file. Linked images need a connection. The shortcut uses this mode.</p>
+          <p class="keys"><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> <small>Mac · ⌃ ⇧ M</small></p></section>
+        <section><h3>Markdown</h3><p data-cn="选择保存或复制 Markdown，便于把内容放进笔记。右键菜单也可保存选区或完整网页。" data-tw="儲存或複製 Markdown，方便放入筆記。右鍵選單也可儲存選取範圍或完整網頁。">Save a .md file or copy Markdown into your notes. Right-click the page for more options, including selections and full-page HTML.</p></section>
+        <section><h3 data-cn="编辑并导出 PDF" data-tw="編輯並匯出 PDF">Edit &amp; export PDF</h3><p data-cn="选择正文或选区，确认编辑位置。在编辑器中调整文字和版式，再点「打印 / PDF」，选择「另存为 PDF」。" data-tw="選擇文章或選取範圍，確認編輯位置。調整文字與版面後按「列印 / PDF」，再選「另存為 PDF」。">Choose an article or selection and confirm where to edit it. Adjust the text and layout, then choose Print / PDF and Save as PDF.</p></section>
       </div>
-    </aside>
-
-    <aside class="feedback-aside">
-      <div>
-        <h2>More free tools on mdtohtml.app</h2>
-        <p>Everything runs in your browser, with no signup.</p>
-        <p>
-          <a href="/">Markdown → HTML</a><br>
-          <a href="/html-to-markdown/">HTML → Markdown</a><br>
-          <a href="/pdf-to-markdown/">PDF → Markdown</a><br>
-          <a href="/markdown-to-pdf/">Markdown → PDF</a><br>
-          <a href="/html-to-pdf/">HTML → PDF</a><br>
-          <a href="/markdown-cheatsheet/">Markdown cheat sheet</a>
-        </p>
-      </div>
-      <div>
-        <h2>Something not working?</h2>
-        <p><a href="/feedback/?product=extension">Send feedback</a> or write to <a href="mailto:support@mdtohtml.app">support@mdtohtml.app</a>.</p>
-      </div>
-    </aside>
+    </section>
+    <section class="guide-help">
+      <h2 data-cn="保存时遇到问题？" data-tw="儲存時遇到問題？">Trouble saving?</h2>
+      <details id="images"><summary data-cn="有些图片缺失怎么办？" data-tw="部分圖片遺失怎麼辦？">What if some images are missing?</summary>
+        <p data-cn="先在原文滚动到图片位置，让图片加载。保存离线 HTML 时可重试缺图，或选「从已加载页面补图」。也可保留原图链接，或保存标明缺图位置的副本。" data-tw="先捲動原文讓圖片載入。儲存離線 HTML 時可重試缺圖，或選「從已載入頁面補圖」。也能保留原圖連結或儲存標明缺圖位置的副本。">Scroll through the original article to load its images. Retry missing images or choose Recover from loaded page. You can also keep links or save a copy with missing images marked.</p></details>
+      <details id="permissions"><summary data-cn="为什么 Chrome 会要求授权？" data-tw="為什麼 Chrome 會要求授權？">Why does Chrome ask for permission?</summary>
+        <p data-cn="微信文章的图片可能来自 mmbiz.qpic.cn。保存离线 HTML 时，插件会按需申请这个域名的权限。主动选择补图时，插件会单独申请读取当前标签页的完整快照，并在本机提取匹配图片。插件不会保存或上传快照。普通 HTML 无需这两项权限。" data-tw="微信文章的圖片可能來自 mmbiz.qpic.cn。離線儲存時會視需要求存取該網域。主動選擇補圖時，擴充功能會另外要求讀取目前分頁的完整快照，並在本機擷取相符圖片。快照不會儲存或上傳。一般 HTML 不需要這兩項權限。">WeChat articles may serve pictures from mmbiz.qpic.cn. Offline saving can request access to that host. Recover from loaded page separately requests a full snapshot of the current tab to extract matching pictures on your device. The extension doesn’t retain or upload the snapshot. Standard HTML needs neither permission.</p></details>
+      <p><a href="/feedback/?product=extension" data-cn="向我们反馈问题" data-tw="回報問題">Report a problem</a></p>
+    </section>
   </div>
+  <div id="sampleView" hidden></div>
+  <template id="sampleTemplate">
+    <a class="back-guide" href="#quickstart" data-cn="← 返回使用指南" data-tw="← 返回使用指南">← Back to quick start</a>
+    <div class="try-now" data-cn="现在点浏览器工具栏中的 HTML 图标，再选「保存离线 HTML」。" data-tw="現在點選瀏覽器工具列的 HTML 圖示，再選「儲存離線 HTML」。">Now click the HTML icon in your browser toolbar and choose Save offline HTML.</div>
+    <article itemprop="articleBody">
+      <h1 tabindex="-1" data-cn="书桌上的新伙伴" data-tw="書桌上的新夥伴">My new desk mate</h1>
+      <p data-cn="我一直以为，一张够大的书桌能解决所有问题。左边放电脑，右边摆笔记本，中间留给一杯咖啡。直到小猫米洛来到家里，我才发现，自己忘了给它留一个位置。" data-tw="我一直以為，一張夠大的書桌就能解決所有問題。左邊放電腦，右邊擺筆記本，中間留給一杯咖啡。直到小貓米洛來到家裡，我才發現自己忘了為牠留個位置。">I used to think my desk had room for everything. A laptop on the left, a notebook on the right, a cup of coffee in the middle. Then Milo moved in.</p>
+      <img src="/assets/demo/landscape.webp" width="600" height="400" alt="A tabby kitten on a blanket beside a mug" data-cn="趴在毯子上的小猫，旁边放着马克杯" data-tw="趴在毯子上的小貓，旁邊放著馬克杯">
+      <p data-cn="它每天早上都会跳上书桌，认真地在键盘上走一圈。最开始，我会把它抱回地毯上。但只要我转过身去，它又悄悄跳了回来，稳稳当当地坐在空格键上。" data-tw="牠每天早上都會跳上書桌，認真地在鍵盤上走一圈。起初，我會把牠抱回地毯上。但只要我轉過身，牠又悄悄跳了回來，穩穩地坐在空白鍵上。">Every morning, he checks the keyboard for loose keys by walking across it twice. He then settles on the space bar and waits for me to find another place to work.</p>
+      <p data-cn="后来，我在窗边的桌角折了一条小毯子。现在，早晨的第一缕阳光照进来时，米洛就会自己走过去，蜷成一团。我终于可以安静地写字了，偶尔也会停下来，听一听它轻轻的呼噜声。" data-tw="後來，我在窗邊的桌角放了一條小毯子。現在，早晨的第一縷陽光照進來時，米洛就會自己走過去，蜷成一團。我終於可以安靜地寫字了，偶爾也會停下來，聽聽牠輕輕的呼嚕聲。">Last week, I folded a blanket on the corner by the window. When the first patch of sunlight lands there, he curls up for a nap. Now I can type with both hands.</p>
+    </article>
+  </template>
 </main>
-
+<noscript><p>Open any article and click Save Page as HTML in your Chrome toolbar. The sample requires JavaScript.</p></noscript>
 <footer>
-  <span>© 2026 mdtohtml.app — your content never leaves your browser.</span>
-  <span>
-    <a href="mailto:support@mdtohtml.app">support@mdtohtml.app</a><a href="/feedback/">Feedback</a><a href="/blog/">Blog</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a>
-  </span>
+  <span>© 2026 mdtohtml.app</span>
+  <span><a href="mailto:support@mdtohtml.app">support@mdtohtml.app</a><a href="/blog/" data-cn="博客" data-tw="部落格">Blog</a><a href="/terms/" data-cn="条款" data-tw="條款">Terms</a><a href="/privacy/" data-cn="隐私" data-tw="隱私權">Privacy</a></span>
 </footer>
-
 </body>
 </html>
